@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Games Site has moved</title>
+<style>body{font-family:system-ui,sans-serif;background:#0d1a12;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}a{color:#ffd23a;font-size:22px;font-weight:800}</style>
+<script>
+(function () {
+  var NEW = 'https://tripletgames.github.io';
+  var s = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); s[k] = localStorage.getItem(k); } } catch (e) {}
+  var p = location.pathname.replace(/^\/gamestest/, '') || '/';
+  var pay = ''; try { pay = '#gsmig=' + btoa(unescape(encodeURIComponent(JSON.stringify({ s: s, h: location.hash })))); } catch (e) { pay = location.hash; }
+  location.replace(NEW + p + location.search + pay);
+})();
+</script></head>
+<body><div><h1>🎮 Games Site has moved!</h1><p>Taking you there with your saves…</p><p><a href="https://tripletgames.github.io/">tripletgames.github.io</a></p></div></body></html>
