@@ -1,13 +1,30 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><title>Games Site has moved</title>
-<style>body{font-family:system-ui,sans-serif;background:#0d1a12;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}a{color:#ffd23a;font-size:22px;font-weight:800}</style>
+<html><head><meta charset="utf-8"><title>Triple T Games has moved!</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; color: #fff4e6; background: #160c05; }
+  body::before { content: ''; position: fixed; inset: -30px; z-index: -2; background: url(https://tripletgames.github.io/tt/station.jpg) center/cover; filter: blur(5px) brightness(.55); }
+  .pop { background: rgba(42,24,11,.94); border: 2px solid #ffb347; border-radius: 22px; padding: 30px 34px; text-align: center; max-width: 460px; box-shadow: 0 20px 60px rgba(0,0,0,.7); }
+  h1 { margin: 0 0 6px; font-family: Impact, 'Arial Black', sans-serif; font-weight: 400; font-size: 40px; color: #ffb347; text-transform: uppercase; }
+  p { color: #d2b48c; margin: 8px 0; }
+  .url { display: block; margin: 16px 0; padding: 14px; border-radius: 12px; background: #160c05; color: #ffb347; font-size: 24px; font-weight: 800; text-decoration: none; border: 1px dashed #ffb347; }
+  .go { display: inline-block; background: #ffb347; color: #2a1400; font-weight: 800; font-size: 18px; padding: 12px 28px; border-radius: 12px; text-decoration: none; }
+  small { display: block; margin-top: 14px; color: #a88a66; }
+</style></head>
+<body><div class="pop">
+  <h1>We moved! 🪵</h1>
+  <p>The site has a new address. Save this link:</p>
+  <a class="url go-link" href="https://tripletgames.github.io/">tripletgames.github.io</a>
+  <a class="go go-link" href="https://tripletgames.github.io/">Go to the new site →</a>
+  <small>Your coins and saves come with you. Taking you there in <b id="n">8</b>s…</small>
+</div>
 <script>
 (function () {
   var NEW = 'https://tripletgames.github.io';
   var s = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); s[k] = localStorage.getItem(k); } } catch (e) {}
   var p = location.pathname.replace(/^\/gamestest/, '') || '/';
   var pay = ''; try { pay = '#gsmig=' + btoa(unescape(encodeURIComponent(JSON.stringify({ s: s, h: location.hash })))); } catch (e) { pay = location.hash; }
-  location.replace(NEW + p + location.search + pay);
+  var dest = NEW + p + location.search + pay;
+  document.querySelectorAll('.go-link').forEach(function (a) { a.href = dest; });
+  var n = 8; setInterval(function () { n--; document.getElementById('n').textContent = Math.max(0, n); if (n <= 0) location.replace(dest); }, 1000);
 })();
-</script></head>
-<body><div><h1>🎮 Games Site has moved!</h1><p>Taking you there with your saves…</p><p><a href="https://tripletgames.github.io/">tripletgames.github.io</a></p></div></body></html>
+</script></body></html>
